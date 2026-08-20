@@ -1,0 +1,549 @@
+{
+  "metadata": {
+    "project_name": "erp_demo",
+    "dbt_version": "1.8.0"
+  },
+  "nodes": {
+    "model.erp_demo.stg_pon_auction_headers": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.stg_pon_auction_headers",
+      "name": "stg_pon_auction_headers",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_stg",
+      "alias": "stg_pon_auction_headers",
+      "description": "Staged sourcing event headers from the ERP negotiation module. One row per auction header, filtered to the latest record version.",
+      "original_file_path": "models/staging/stg_pon_auction_headers.sql",
+      "fqn": [
+        "erp_demo",
+        "staging",
+        "stg_pon_auction_headers"
+      ],
+      "tags": [
+        "procurement"
+      ],
+      "config": {
+        "materialized": "view",
+        "tags": [
+          "procurement"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "source.erp_demo.raw.pon_auction_headers"
+        ]
+      },
+      "columns": {
+        "auction_header_id": {
+          "name": "auction_header_id",
+          "description": "Natural key of the sourcing event header.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "auction_title": {
+          "name": "auction_title",
+          "description": "Business-facing title of the sourcing event.",
+          "data_type": "VARCHAR(240)"
+        },
+        "auction_status": {
+          "name": "auction_status",
+          "description": "Lifecycle status code of the event.",
+          "data_type": "VARCHAR(30)"
+        },
+        "open_bidding_date": {
+          "name": "open_bidding_date",
+          "description": "Timestamp when bidding opened.",
+          "data_type": "TIMESTAMP_NTZ(9)"
+        },
+        "close_bidding_date": {
+          "name": "close_bidding_date",
+          "description": "Timestamp when bidding closed.",
+          "data_type": "TIMESTAMP_NTZ(9)"
+        }
+      }
+    },
+    "model.erp_demo.stg_pon_auction_item_prices": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.stg_pon_auction_item_prices",
+      "name": "stg_pon_auction_item_prices",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_stg",
+      "alias": "stg_pon_auction_item_prices",
+      "description": "Staged sourcing event lines. One row per line per auction header at the latest record version.",
+      "original_file_path": "models/staging/stg_pon_auction_item_prices.sql",
+      "fqn": [
+        "erp_demo",
+        "staging",
+        "stg_pon_auction_item_prices"
+      ],
+      "tags": [
+        "procurement"
+      ],
+      "config": {
+        "materialized": "view",
+        "tags": [
+          "procurement"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "source.erp_demo.raw.pon_auction_item_prices"
+        ]
+      },
+      "columns": {
+        "auction_header_id": {
+          "name": "auction_header_id",
+          "description": "Foreign key to the sourcing event header.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "line_number": {
+          "name": "line_number",
+          "description": "Line sequence within the event.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "item_description": {
+          "name": "item_description",
+          "description": "Description of the requested item or service.",
+          "data_type": "VARCHAR(2500)"
+        },
+        "quantity": {
+          "name": "quantity",
+          "description": "Requested quantity.",
+          "data_type": "NUMBER(38,10)"
+        }
+      }
+    },
+    "model.erp_demo.stg_ap_suppliers": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.stg_ap_suppliers",
+      "name": "stg_ap_suppliers",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_stg",
+      "alias": "stg_ap_suppliers",
+      "description": "Staged supplier master records from accounts payable. One row per supplier at the latest record version.",
+      "original_file_path": "models/staging/stg_ap_suppliers.sql",
+      "fqn": [
+        "erp_demo",
+        "staging",
+        "stg_ap_suppliers"
+      ],
+      "tags": [
+        "procurement"
+      ],
+      "config": {
+        "materialized": "view",
+        "tags": [
+          "procurement"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "source.erp_demo.raw.ap_suppliers"
+        ]
+      },
+      "columns": {
+        "vendor_id": {
+          "name": "vendor_id",
+          "description": "Natural key of the supplier.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "vendor_name": {
+          "name": "vendor_name",
+          "description": "Registered supplier name.",
+          "data_type": "VARCHAR(360)"
+        },
+        "vendor_type_code": {
+          "name": "vendor_type_code",
+          "description": "Supplier classification code.",
+          "data_type": "VARCHAR(30)"
+        }
+      }
+    },
+    "model.erp_demo.stg_hr_employees": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.stg_hr_employees",
+      "name": "stg_hr_employees",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_stg",
+      "alias": "stg_hr_employees",
+      "description": "Staged employee records with effective-dated history for SCD2 tracking.",
+      "original_file_path": "models/staging/stg_hr_employees.sql",
+      "fqn": [
+        "erp_demo",
+        "staging",
+        "stg_hr_employees"
+      ],
+      "tags": [
+        "hcm"
+      ],
+      "config": {
+        "materialized": "view",
+        "tags": [
+          "hcm"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "source.erp_demo.raw.hr_employees"
+        ]
+      },
+      "columns": {
+        "person_id": {
+          "name": "person_id",
+          "description": "Natural key of the person. Not unique due to effective-dated versioning.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "full_name": {
+          "name": "full_name",
+          "description": "Employee full name.",
+          "data_type": "VARCHAR(240)"
+        },
+        "department": {
+          "name": "department",
+          "description": "Department at this effective-dated version.",
+          "data_type": "VARCHAR(120)"
+        },
+        "effective_start_date": {
+          "name": "effective_start_date",
+          "description": "Start of validity for this record version.",
+          "data_type": "DATE"
+        },
+        "effective_end_date": {
+          "name": "effective_end_date",
+          "description": "End of validity for this record version.",
+          "data_type": "DATE"
+        }
+      }
+    },
+    "model.erp_demo.dim_sourcing": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.dim_sourcing",
+      "name": "dim_sourcing",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_dp",
+      "alias": "dim_sourcing",
+      "description": "Sourcing event dimension. One row per sourcing event, deduplicated with QUALIFY ROW_NUMBER on the header natural key. Central dimension of the sourcing star.",
+      "original_file_path": "models/marts/dim_sourcing.sql",
+      "fqn": [
+        "erp_demo",
+        "marts",
+        "dim_sourcing"
+      ],
+      "tags": [
+        "procurement"
+      ],
+      "config": {
+        "materialized": "table",
+        "tags": [
+          "procurement"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "model.erp_demo.stg_pon_auction_headers"
+        ]
+      },
+      "columns": {
+        "sourcing_key": {
+          "name": "sourcing_key",
+          "description": "Surrogate key generated from auction_header_id.",
+          "data_type": "VARCHAR(32)"
+        },
+        "auction_header_id": {
+          "name": "auction_header_id",
+          "description": "Natural key of the sourcing event.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "auction_title": {
+          "name": "auction_title",
+          "description": "Business-facing title of the sourcing event.",
+          "data_type": "VARCHAR(240)"
+        },
+        "auction_status": {
+          "name": "auction_status",
+          "description": "Lifecycle status of the event.",
+          "data_type": "VARCHAR(30)"
+        }
+      }
+    },
+    "model.erp_demo.dim_vendor": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.dim_vendor",
+      "name": "dim_vendor",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_dp",
+      "alias": "dim_vendor",
+      "description": "Supplier dimension built from the AP supplier master. One row per supplier.",
+      "original_file_path": "models/marts/dim_vendor.sql",
+      "fqn": [
+        "erp_demo",
+        "marts",
+        "dim_vendor"
+      ],
+      "tags": [
+        "procurement"
+      ],
+      "config": {
+        "materialized": "table",
+        "tags": [
+          "procurement"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "model.erp_demo.stg_ap_suppliers"
+        ]
+      },
+      "columns": {
+        "vendor_key": {
+          "name": "vendor_key",
+          "description": "Surrogate key generated from vendor_id.",
+          "data_type": "VARCHAR(32)"
+        },
+        "vendor_id": {
+          "name": "vendor_id",
+          "description": "Natural key of the supplier.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "vendor_name": {
+          "name": "vendor_name",
+          "description": "Registered supplier name.",
+          "data_type": "VARCHAR(360)"
+        },
+        "is_active_flag": {
+          "name": "is_active_flag",
+          "description": "Y when the supplier is currently active.",
+          "data_type": "VARCHAR(1)"
+        }
+      }
+    },
+    "model.erp_demo.dim_employee": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.dim_employee",
+      "name": "dim_employee",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_dp",
+      "alias": "dim_employee",
+      "description": "SCD Type 2 employee dimension. One row per person per effective-dated version; join facts point-in-time using BETWEEN effective_start_date AND effective_end_date.",
+      "original_file_path": "models/marts/dim_employee.sql",
+      "fqn": [
+        "erp_demo",
+        "marts",
+        "dim_employee"
+      ],
+      "tags": [
+        "hcm"
+      ],
+      "config": {
+        "materialized": "table",
+        "tags": [
+          "hcm"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "model.erp_demo.stg_hr_employees"
+        ]
+      },
+      "columns": {
+        "employee_key": {
+          "name": "employee_key",
+          "description": "Surrogate key over person_id and effective_start_date.",
+          "data_type": "VARCHAR(32)"
+        },
+        "person_id": {
+          "name": "person_id",
+          "description": "Natural key of the person. Repeats across versions.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "full_name": {
+          "name": "full_name",
+          "description": "Employee full name.",
+          "data_type": "VARCHAR(240)"
+        },
+        "effective_start_date": {
+          "name": "effective_start_date",
+          "description": "Start of validity for this version.",
+          "data_type": "DATE"
+        },
+        "effective_end_date": {
+          "name": "effective_end_date",
+          "description": "End of validity for this version.",
+          "data_type": "DATE"
+        },
+        "current_flag": {
+          "name": "current_flag",
+          "description": "Y on the currently active version.",
+          "data_type": "VARCHAR(1)"
+        }
+      }
+    },
+    "model.erp_demo.fact_sourcing_line": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.fact_sourcing_line",
+      "name": "fact_sourcing_line",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_dp",
+      "alias": "fact_sourcing_line",
+      "description": "Line-grain sourcing fact. One row per sourcing event line, joined to the sourcing and vendor dimensions. Incremental on the line surrogate key.",
+      "original_file_path": "models/marts/fact_sourcing_line.sql",
+      "fqn": [
+        "erp_demo",
+        "marts",
+        "fact_sourcing_line"
+      ],
+      "tags": [
+        "procurement"
+      ],
+      "config": {
+        "materialized": "incremental",
+        "tags": [
+          "procurement"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "model.erp_demo.stg_pon_auction_item_prices",
+          "model.erp_demo.dim_sourcing",
+          "model.erp_demo.dim_vendor"
+        ]
+      },
+      "columns": {
+        "sourcing_line_key": {
+          "name": "sourcing_line_key",
+          "description": "Surrogate key over auction_header_id and line_number.",
+          "data_type": "VARCHAR(32)"
+        },
+        "sourcing_key": {
+          "name": "sourcing_key",
+          "description": "Foreign key to dim_sourcing.",
+          "data_type": "VARCHAR(32)"
+        },
+        "vendor_key": {
+          "name": "vendor_key",
+          "description": "Foreign key to dim_vendor.",
+          "data_type": "VARCHAR(32)"
+        },
+        "line_number": {
+          "name": "line_number",
+          "description": "Line sequence within the event.",
+          "data_type": "NUMBER(38,0)"
+        },
+        "quantity": {
+          "name": "quantity",
+          "description": "Requested quantity.",
+          "data_type": "NUMBER(38,10)"
+        },
+        "line_amount": {
+          "name": "line_amount",
+          "description": "Quantity multiplied by unit price.",
+          "data_type": "NUMBER(38,10)"
+        }
+      }
+    },
+    "model.erp_demo.fact_deal_team": {
+      "resource_type": "model",
+      "unique_id": "model.erp_demo.fact_deal_team",
+      "name": "fact_deal_team",
+      "database": "ANALYTICS_DEMO",
+      "schema": "dbt_dp",
+      "alias": "fact_deal_team",
+      "description": "Factless fact linking sourcing events to deal team members. One row per event per employee, resolved point-in-time against the SCD2 employee dimension.",
+      "original_file_path": "models/marts/fact_deal_team.sql",
+      "fqn": [
+        "erp_demo",
+        "marts",
+        "fact_deal_team"
+      ],
+      "tags": [
+        "procurement"
+      ],
+      "config": {
+        "materialized": "table",
+        "tags": [
+          "procurement"
+        ]
+      },
+      "depends_on": {
+        "nodes": [
+          "model.erp_demo.dim_sourcing",
+          "model.erp_demo.dim_employee"
+        ]
+      },
+      "columns": {
+        "deal_team_key": {
+          "name": "deal_team_key",
+          "description": "Surrogate key over sourcing_key and employee_key.",
+          "data_type": "VARCHAR(32)"
+        },
+        "sourcing_key": {
+          "name": "sourcing_key",
+          "description": "Foreign key to dim_sourcing.",
+          "data_type": "VARCHAR(32)"
+        },
+        "employee_key": {
+          "name": "employee_key",
+          "description": "Foreign key to dim_employee, resolved point-in-time.",
+          "data_type": "VARCHAR(32)"
+        }
+      }
+    }
+  },
+  "sources": {},
+  "child_map": {
+    "model.erp_demo.stg_pon_auction_headers": [
+      "model.erp_demo.dim_sourcing"
+    ],
+    "model.erp_demo.stg_pon_auction_item_prices": [
+      "model.erp_demo.fact_sourcing_line"
+    ],
+    "model.erp_demo.stg_ap_suppliers": [
+      "model.erp_demo.dim_vendor"
+    ],
+    "model.erp_demo.stg_hr_employees": [
+      "model.erp_demo.dim_employee"
+    ],
+    "model.erp_demo.dim_sourcing": [
+      "model.erp_demo.fact_sourcing_line",
+      "model.erp_demo.fact_deal_team"
+    ],
+    "model.erp_demo.dim_vendor": [
+      "model.erp_demo.fact_sourcing_line"
+    ],
+    "model.erp_demo.dim_employee": [
+      "model.erp_demo.fact_deal_team"
+    ],
+    "model.erp_demo.fact_sourcing_line": [],
+    "model.erp_demo.fact_deal_team": []
+  },
+  "parent_map": {
+    "model.erp_demo.stg_pon_auction_headers": [
+      "source.erp_demo.raw.pon_auction_headers"
+    ],
+    "model.erp_demo.stg_pon_auction_item_prices": [
+      "source.erp_demo.raw.pon_auction_item_prices"
+    ],
+    "model.erp_demo.stg_ap_suppliers": [
+      "source.erp_demo.raw.ap_suppliers"
+    ],
+    "model.erp_demo.stg_hr_employees": [
+      "source.erp_demo.raw.hr_employees"
+    ],
+    "model.erp_demo.dim_sourcing": [
+      "model.erp_demo.stg_pon_auction_headers"
+    ],
+    "model.erp_demo.dim_vendor": [
+      "model.erp_demo.stg_ap_suppliers"
+    ],
+    "model.erp_demo.dim_employee": [
+      "model.erp_demo.stg_hr_employees"
+    ],
+    "model.erp_demo.fact_sourcing_line": [
+      "model.erp_demo.stg_pon_auction_item_prices",
+      "model.erp_demo.dim_sourcing",
+      "model.erp_demo.dim_vendor"
+    ],
+    "model.erp_demo.fact_deal_team": [
+      "model.erp_demo.dim_sourcing",
+      "model.erp_demo.dim_employee"
+    ]
+  }
+}

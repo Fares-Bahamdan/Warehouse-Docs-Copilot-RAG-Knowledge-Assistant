@@ -1,0 +1,110 @@
+[
+  {
+    "id": "model.erp_demo.stg_pon_auction_headers",
+    "text": "Model: stg_pon_auction_headers\nLayer: staging | Materialized as: view\nSchema: dbt_stg\nTags: procurement\nDescription: Staged sourcing event headers from the ERP negotiation module. One row per auction header, filtered to the latest record version.\nUpstream dependencies: pon_auction_headers\nDownstream dependents: dim_sourcing\nRow count: 4,812\nColumns:\n- auction_header_id (NUMBER(38,0)): Natural key of the sourcing event header.\n- auction_title (VARCHAR(240)): Business-facing title of the sourcing event.\n- auction_status (VARCHAR(30)): Lifecycle status code of the event.\n- open_bidding_date (TIMESTAMP_NTZ(9)): Timestamp when bidding opened.\n- close_bidding_date (TIMESTAMP_NTZ(9)): Timestamp when bidding closed.\n- trading_partner_id (NUMBER(38,0)): (undocumented)",
+    "metadata": {
+      "model": "stg_pon_auction_headers",
+      "layer": "staging",
+      "materialized": "view",
+      "schema": "dbt_stg",
+      "tags": "procurement",
+      "n_columns": 6
+    }
+  },
+  {
+    "id": "model.erp_demo.stg_pon_auction_item_prices",
+    "text": "Model: stg_pon_auction_item_prices\nLayer: staging | Materialized as: view\nSchema: dbt_stg\nTags: procurement\nDescription: Staged sourcing event lines. One row per line per auction header at the latest record version.\nUpstream dependencies: pon_auction_item_prices\nDownstream dependents: fact_sourcing_line\nRow count: 61,250\nColumns:\n- auction_header_id (NUMBER(38,0)): Foreign key to the sourcing event header.\n- line_number (NUMBER(38,0)): Line sequence within the event.\n- item_description (VARCHAR(2500)): Description of the requested item or service.\n- quantity (NUMBER(38,10)): Requested quantity.\n- unit_price (NUMBER(38,10)): (undocumented)\n- uom_code (VARCHAR(25)): (undocumented)",
+    "metadata": {
+      "model": "stg_pon_auction_item_prices",
+      "layer": "staging",
+      "materialized": "view",
+      "schema": "dbt_stg",
+      "tags": "procurement",
+      "n_columns": 6
+    }
+  },
+  {
+    "id": "model.erp_demo.stg_ap_suppliers",
+    "text": "Model: stg_ap_suppliers\nLayer: staging | Materialized as: view\nSchema: dbt_stg\nTags: procurement\nDescription: Staged supplier master records from accounts payable. One row per supplier at the latest record version.\nUpstream dependencies: ap_suppliers\nDownstream dependents: dim_vendor\nRow count: 9,340\nColumns:\n- vendor_id (NUMBER(38,0)): Natural key of the supplier.\n- vendor_name (VARCHAR(360)): Registered supplier name.\n- vendor_type_code (VARCHAR(30)): Supplier classification code.\n- start_date_active (DATE): (undocumented)\n- end_date_active (DATE): (undocumented)",
+    "metadata": {
+      "model": "stg_ap_suppliers",
+      "layer": "staging",
+      "materialized": "view",
+      "schema": "dbt_stg",
+      "tags": "procurement",
+      "n_columns": 5
+    }
+  },
+  {
+    "id": "model.erp_demo.stg_hr_employees",
+    "text": "Model: stg_hr_employees\nLayer: staging | Materialized as: view\nSchema: dbt_stg\nTags: hcm\nDescription: Staged employee records with effective-dated history for SCD2 tracking.\nUpstream dependencies: hr_employees\nDownstream dependents: dim_employee\nRow count: 28,115\nColumns:\n- person_id (NUMBER(38,0)): Natural key of the person. Not unique due to effective-dated versioning.\n- full_name (VARCHAR(240)): Employee full name.\n- department (VARCHAR(120)): Department at this effective-dated version.\n- effective_start_date (DATE): Start of validity for this record version.\n- effective_end_date (DATE): End of validity for this record version.",
+    "metadata": {
+      "model": "stg_hr_employees",
+      "layer": "staging",
+      "materialized": "view",
+      "schema": "dbt_stg",
+      "tags": "hcm",
+      "n_columns": 5
+    }
+  },
+  {
+    "id": "model.erp_demo.dim_sourcing",
+    "text": "Model: dim_sourcing\nLayer: marts | Materialized as: table\nSchema: dbt_dp\nTags: procurement\nDescription: Sourcing event dimension. One row per sourcing event, deduplicated with QUALIFY ROW_NUMBER on the header natural key. Central dimension of the sourcing star.\nUpstream dependencies: stg_pon_auction_headers\nDownstream dependents: fact_deal_team, fact_sourcing_line\nRow count: 4,812\nColumns:\n- sourcing_key (VARCHAR(32)): Surrogate key generated from auction_header_id.\n- auction_header_id (NUMBER(38,0)): Natural key of the sourcing event.\n- auction_title (VARCHAR(240)): Business-facing title of the sourcing event.\n- auction_status (VARCHAR(30)): Lifecycle status of the event.\n- open_bidding_date (TIMESTAMP_NTZ(9)): (undocumented)\n- close_bidding_date (TIMESTAMP_NTZ(9)): (undocumented)\n- etl_load_date (TIMESTAMP_NTZ(9)): (undocumented)",
+    "metadata": {
+      "model": "dim_sourcing",
+      "layer": "marts",
+      "materialized": "table",
+      "schema": "dbt_dp",
+      "tags": "procurement",
+      "n_columns": 7
+    }
+  },
+  {
+    "id": "model.erp_demo.dim_vendor",
+    "text": "Model: dim_vendor\nLayer: marts | Materialized as: table\nSchema: dbt_dp\nTags: procurement\nDescription: Supplier dimension built from the AP supplier master. One row per supplier.\nUpstream dependencies: stg_ap_suppliers\nDownstream dependents: fact_sourcing_line\nRow count: 9,340\nColumns:\n- vendor_key (VARCHAR(32)): Surrogate key generated from vendor_id.\n- vendor_id (NUMBER(38,0)): Natural key of the supplier.\n- vendor_name (VARCHAR(360)): Registered supplier name.\n- vendor_type_code (VARCHAR(30)): (undocumented)\n- is_active_flag (VARCHAR(1)): Y when the supplier is currently active.\n- etl_load_date (TIMESTAMP_NTZ(9)): (undocumented)",
+    "metadata": {
+      "model": "dim_vendor",
+      "layer": "marts",
+      "materialized": "table",
+      "schema": "dbt_dp",
+      "tags": "procurement",
+      "n_columns": 6
+    }
+  },
+  {
+    "id": "model.erp_demo.dim_employee",
+    "text": "Model: dim_employee\nLayer: marts | Materialized as: table\nSchema: dbt_dp\nTags: hcm\nDescription: SCD Type 2 employee dimension. One row per person per effective-dated version; join facts point-in-time using BETWEEN effective_start_date AND effective_end_date.\nUpstream dependencies: stg_hr_employees\nDownstream dependents: fact_deal_team\nRow count: 28,115\nColumns:\n- employee_key (VARCHAR(32)): Surrogate key over person_id and effective_start_date.\n- person_id (NUMBER(38,0)): Natural key of the person. Repeats across versions.\n- full_name (VARCHAR(240)): Employee full name.\n- department (VARCHAR(120)): (undocumented)\n- effective_start_date (DATE): Start of validity for this version.\n- effective_end_date (DATE): End of validity for this version.\n- current_flag (VARCHAR(1)): Y on the currently active version.",
+    "metadata": {
+      "model": "dim_employee",
+      "layer": "marts",
+      "materialized": "table",
+      "schema": "dbt_dp",
+      "tags": "hcm",
+      "n_columns": 7
+    }
+  },
+  {
+    "id": "model.erp_demo.fact_sourcing_line",
+    "text": "Model: fact_sourcing_line\nLayer: marts | Materialized as: incremental\nSchema: dbt_dp\nTags: procurement\nDescription: Line-grain sourcing fact. One row per sourcing event line, joined to the sourcing and vendor dimensions. Incremental on the line surrogate key.\nUpstream dependencies: dim_sourcing, dim_vendor, stg_pon_auction_item_prices\nRow count: 61,250\nColumns:\n- sourcing_line_key (VARCHAR(32)): Surrogate key over auction_header_id and line_number.\n- sourcing_key (VARCHAR(32)): Foreign key to dim_sourcing.\n- vendor_key (VARCHAR(32)): Foreign key to dim_vendor.\n- line_number (NUMBER(38,0)): Line sequence within the event.\n- quantity (NUMBER(38,10)): Requested quantity.\n- unit_price (NUMBER(38,10)): (undocumented)\n- line_amount (NUMBER(38,10)): Quantity multiplied by unit price.\n- etl_load_date (TIMESTAMP_NTZ(9)): (undocumented)",
+    "metadata": {
+      "model": "fact_sourcing_line",
+      "layer": "marts",
+      "materialized": "incremental",
+      "schema": "dbt_dp",
+      "tags": "procurement",
+      "n_columns": 8
+    }
+  },
+  {
+    "id": "model.erp_demo.fact_deal_team",
+    "text": "Model: fact_deal_team\nLayer: marts | Materialized as: table\nSchema: dbt_dp\nTags: procurement\nDescription: Factless fact linking sourcing events to deal team members. One row per event per employee, resolved point-in-time against the SCD2 employee dimension.\nUpstream dependencies: dim_employee, dim_sourcing\nRow count: 17,904\nColumns:\n- deal_team_key (VARCHAR(32)): Surrogate key over sourcing_key and employee_key.\n- sourcing_key (VARCHAR(32)): Foreign key to dim_sourcing.\n- employee_key (VARCHAR(32)): Foreign key to dim_employee, resolved point-in-time.\n- team_role (VARCHAR(60)): (undocumented)",
+    "metadata": {
+      "model": "fact_deal_team",
+      "layer": "marts",
+      "materialized": "table",
+      "schema": "dbt_dp",
+      "tags": "procurement",
+      "n_columns": 4
+    }
+  }
+]

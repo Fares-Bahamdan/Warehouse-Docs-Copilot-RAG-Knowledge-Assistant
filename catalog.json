@@ -1,0 +1,557 @@
+{
+  "metadata": {
+    "dbt_version": "1.8.0"
+  },
+  "nodes": {
+    "model.erp_demo.stg_pon_auction_headers": {
+      "metadata": {
+        "type": "VIEW",
+        "schema": "dbt_stg",
+        "name": "STG_PON_AUCTION_HEADERS",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "AUCTION_HEADER_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 1,
+          "name": "AUCTION_HEADER_ID",
+          "comment": null
+        },
+        "AUCTION_TITLE": {
+          "type": "VARCHAR(240)",
+          "index": 2,
+          "name": "AUCTION_TITLE",
+          "comment": null
+        },
+        "AUCTION_STATUS": {
+          "type": "VARCHAR(30)",
+          "index": 3,
+          "name": "AUCTION_STATUS",
+          "comment": null
+        },
+        "OPEN_BIDDING_DATE": {
+          "type": "TIMESTAMP_NTZ(9)",
+          "index": 4,
+          "name": "OPEN_BIDDING_DATE",
+          "comment": null
+        },
+        "CLOSE_BIDDING_DATE": {
+          "type": "TIMESTAMP_NTZ(9)",
+          "index": 5,
+          "name": "CLOSE_BIDDING_DATE",
+          "comment": null
+        },
+        "TRADING_PARTNER_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 6,
+          "name": "TRADING_PARTNER_ID",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 4812,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.stg_pon_auction_item_prices": {
+      "metadata": {
+        "type": "VIEW",
+        "schema": "dbt_stg",
+        "name": "STG_PON_AUCTION_ITEM_PRICES",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "AUCTION_HEADER_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 1,
+          "name": "AUCTION_HEADER_ID",
+          "comment": null
+        },
+        "LINE_NUMBER": {
+          "type": "NUMBER(38,0)",
+          "index": 2,
+          "name": "LINE_NUMBER",
+          "comment": null
+        },
+        "ITEM_DESCRIPTION": {
+          "type": "VARCHAR(2500)",
+          "index": 3,
+          "name": "ITEM_DESCRIPTION",
+          "comment": null
+        },
+        "QUANTITY": {
+          "type": "NUMBER(38,10)",
+          "index": 4,
+          "name": "QUANTITY",
+          "comment": null
+        },
+        "UNIT_PRICE": {
+          "type": "NUMBER(38,10)",
+          "index": 5,
+          "name": "UNIT_PRICE",
+          "comment": null
+        },
+        "UOM_CODE": {
+          "type": "VARCHAR(25)",
+          "index": 6,
+          "name": "UOM_CODE",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 61250,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.stg_ap_suppliers": {
+      "metadata": {
+        "type": "VIEW",
+        "schema": "dbt_stg",
+        "name": "STG_AP_SUPPLIERS",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "VENDOR_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 1,
+          "name": "VENDOR_ID",
+          "comment": null
+        },
+        "VENDOR_NAME": {
+          "type": "VARCHAR(360)",
+          "index": 2,
+          "name": "VENDOR_NAME",
+          "comment": null
+        },
+        "VENDOR_TYPE_CODE": {
+          "type": "VARCHAR(30)",
+          "index": 3,
+          "name": "VENDOR_TYPE_CODE",
+          "comment": null
+        },
+        "START_DATE_ACTIVE": {
+          "type": "DATE",
+          "index": 4,
+          "name": "START_DATE_ACTIVE",
+          "comment": null
+        },
+        "END_DATE_ACTIVE": {
+          "type": "DATE",
+          "index": 5,
+          "name": "END_DATE_ACTIVE",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 9340,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.stg_hr_employees": {
+      "metadata": {
+        "type": "VIEW",
+        "schema": "dbt_stg",
+        "name": "STG_HR_EMPLOYEES",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "PERSON_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 1,
+          "name": "PERSON_ID",
+          "comment": null
+        },
+        "FULL_NAME": {
+          "type": "VARCHAR(240)",
+          "index": 2,
+          "name": "FULL_NAME",
+          "comment": null
+        },
+        "DEPARTMENT": {
+          "type": "VARCHAR(120)",
+          "index": 3,
+          "name": "DEPARTMENT",
+          "comment": null
+        },
+        "EFFECTIVE_START_DATE": {
+          "type": "DATE",
+          "index": 4,
+          "name": "EFFECTIVE_START_DATE",
+          "comment": null
+        },
+        "EFFECTIVE_END_DATE": {
+          "type": "DATE",
+          "index": 5,
+          "name": "EFFECTIVE_END_DATE",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 28115,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.dim_sourcing": {
+      "metadata": {
+        "type": "BASE TABLE",
+        "schema": "dbt_dp",
+        "name": "DIM_SOURCING",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "SOURCING_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 1,
+          "name": "SOURCING_KEY",
+          "comment": null
+        },
+        "AUCTION_HEADER_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 2,
+          "name": "AUCTION_HEADER_ID",
+          "comment": null
+        },
+        "AUCTION_TITLE": {
+          "type": "VARCHAR(240)",
+          "index": 3,
+          "name": "AUCTION_TITLE",
+          "comment": null
+        },
+        "AUCTION_STATUS": {
+          "type": "VARCHAR(30)",
+          "index": 4,
+          "name": "AUCTION_STATUS",
+          "comment": null
+        },
+        "OPEN_BIDDING_DATE": {
+          "type": "TIMESTAMP_NTZ(9)",
+          "index": 5,
+          "name": "OPEN_BIDDING_DATE",
+          "comment": null
+        },
+        "CLOSE_BIDDING_DATE": {
+          "type": "TIMESTAMP_NTZ(9)",
+          "index": 6,
+          "name": "CLOSE_BIDDING_DATE",
+          "comment": null
+        },
+        "ETL_LOAD_DATE": {
+          "type": "TIMESTAMP_NTZ(9)",
+          "index": 7,
+          "name": "ETL_LOAD_DATE",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 4812,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.dim_vendor": {
+      "metadata": {
+        "type": "BASE TABLE",
+        "schema": "dbt_dp",
+        "name": "DIM_VENDOR",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "VENDOR_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 1,
+          "name": "VENDOR_KEY",
+          "comment": null
+        },
+        "VENDOR_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 2,
+          "name": "VENDOR_ID",
+          "comment": null
+        },
+        "VENDOR_NAME": {
+          "type": "VARCHAR(360)",
+          "index": 3,
+          "name": "VENDOR_NAME",
+          "comment": null
+        },
+        "VENDOR_TYPE_CODE": {
+          "type": "VARCHAR(30)",
+          "index": 4,
+          "name": "VENDOR_TYPE_CODE",
+          "comment": null
+        },
+        "IS_ACTIVE_FLAG": {
+          "type": "VARCHAR(1)",
+          "index": 5,
+          "name": "IS_ACTIVE_FLAG",
+          "comment": null
+        },
+        "ETL_LOAD_DATE": {
+          "type": "TIMESTAMP_NTZ(9)",
+          "index": 6,
+          "name": "ETL_LOAD_DATE",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 9340,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.dim_employee": {
+      "metadata": {
+        "type": "BASE TABLE",
+        "schema": "dbt_dp",
+        "name": "DIM_EMPLOYEE",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "EMPLOYEE_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 1,
+          "name": "EMPLOYEE_KEY",
+          "comment": null
+        },
+        "PERSON_ID": {
+          "type": "NUMBER(38,0)",
+          "index": 2,
+          "name": "PERSON_ID",
+          "comment": null
+        },
+        "FULL_NAME": {
+          "type": "VARCHAR(240)",
+          "index": 3,
+          "name": "FULL_NAME",
+          "comment": null
+        },
+        "DEPARTMENT": {
+          "type": "VARCHAR(120)",
+          "index": 4,
+          "name": "DEPARTMENT",
+          "comment": null
+        },
+        "EFFECTIVE_START_DATE": {
+          "type": "DATE",
+          "index": 5,
+          "name": "EFFECTIVE_START_DATE",
+          "comment": null
+        },
+        "EFFECTIVE_END_DATE": {
+          "type": "DATE",
+          "index": 6,
+          "name": "EFFECTIVE_END_DATE",
+          "comment": null
+        },
+        "CURRENT_FLAG": {
+          "type": "VARCHAR(1)",
+          "index": 7,
+          "name": "CURRENT_FLAG",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 28115,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.fact_sourcing_line": {
+      "metadata": {
+        "type": "BASE TABLE",
+        "schema": "dbt_dp",
+        "name": "FACT_SOURCING_LINE",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "SOURCING_LINE_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 1,
+          "name": "SOURCING_LINE_KEY",
+          "comment": null
+        },
+        "SOURCING_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 2,
+          "name": "SOURCING_KEY",
+          "comment": null
+        },
+        "VENDOR_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 3,
+          "name": "VENDOR_KEY",
+          "comment": null
+        },
+        "LINE_NUMBER": {
+          "type": "NUMBER(38,0)",
+          "index": 4,
+          "name": "LINE_NUMBER",
+          "comment": null
+        },
+        "QUANTITY": {
+          "type": "NUMBER(38,10)",
+          "index": 5,
+          "name": "QUANTITY",
+          "comment": null
+        },
+        "UNIT_PRICE": {
+          "type": "NUMBER(38,10)",
+          "index": 6,
+          "name": "UNIT_PRICE",
+          "comment": null
+        },
+        "LINE_AMOUNT": {
+          "type": "NUMBER(38,10)",
+          "index": 7,
+          "name": "LINE_AMOUNT",
+          "comment": null
+        },
+        "ETL_LOAD_DATE": {
+          "type": "TIMESTAMP_NTZ(9)",
+          "index": 8,
+          "name": "ETL_LOAD_DATE",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 61250,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    },
+    "model.erp_demo.fact_deal_team": {
+      "metadata": {
+        "type": "BASE TABLE",
+        "schema": "dbt_dp",
+        "name": "FACT_DEAL_TEAM",
+        "database": "ANALYTICS_DEMO",
+        "comment": null
+      },
+      "columns": {
+        "DEAL_TEAM_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 1,
+          "name": "DEAL_TEAM_KEY",
+          "comment": null
+        },
+        "SOURCING_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 2,
+          "name": "SOURCING_KEY",
+          "comment": null
+        },
+        "EMPLOYEE_KEY": {
+          "type": "VARCHAR(32)",
+          "index": 3,
+          "name": "EMPLOYEE_KEY",
+          "comment": null
+        },
+        "TEAM_ROLE": {
+          "type": "VARCHAR(60)",
+          "index": 4,
+          "name": "TEAM_ROLE",
+          "comment": null
+        }
+      },
+      "stats": {
+        "row_count": {
+          "id": "row_count",
+          "label": "Row Count",
+          "value": 17904,
+          "include": true
+        },
+        "has_stats": {
+          "id": "has_stats",
+          "label": "Has Stats?",
+          "value": true,
+          "include": false
+        }
+      }
+    }
+  },
+  "sources": {}
+}
